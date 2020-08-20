@@ -40,15 +40,15 @@ OTHERFILES = USAGE.txt \
 
 # These options are for GCC/G++ --- you may have to change them if you
 # use a different compiler
-CXXFLAGS = -g -O3 -Wall -pedantic
+CXXFLAGS+= -g -O3 -Wall -pedantic
 
 all: transterm 2ndscore
 
 transterm: $(OBJ) 
-	$(CXX) $(CXXFLAGS) -o $@ $^
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
 
 2ndscore: $(SECONDARY_OBJ)
-	$(CXX) $(CXXFLAGS) -o $@ $^
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
 
 clean: no_obj
 	rm -f transterm 2ndscore core.*

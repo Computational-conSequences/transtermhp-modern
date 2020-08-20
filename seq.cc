@@ -83,14 +83,14 @@ read_seq(istream & in)
 
     // find first line starting with >
     while((i = in.get()) && i != EOF && i != '>') { }
-    if(i == EOF) return false;
+    if(i == EOF) return NULL;
 
     // read the name
     while((i = in.get()) && i != EOF && !isspace(i))
     {
         seq->name += (char)i;
     }
-    if(i == EOF) return false; 
+    if(i == EOF) return NULL;
 
     if(seq->name.length() == 0) 
     {
@@ -109,7 +109,7 @@ read_seq(istream & in)
         }
     }
 
-    if(i == EOF) return false;
+    if(i == EOF) return NULL;
 
     // allocate initial buffer of 1Mb for seq
     size_t bufsize = INIT_SEQ_ALLOC;

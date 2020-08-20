@@ -52,11 +52,11 @@ TRANSTERM=`findprog transterm`
 MAKE_EXPTERM=`findprog make_expterm.py`
 
 #==============================
-# Ensure python is avialable
+# Ensure python3 is avialable
 #==============================
 
-if [ ! -x "`which python`" ] ; then
-    echo "`basename $0`: python must be installed to run calibration scripts" > /dev/stderr
+if [ ! -x "`which python3`" ] ; then
+    echo "`basename $0`: python3 must be installed to run calibration scripts" > /dev/stderr
     exit 3
 fi
 
