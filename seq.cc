@@ -129,7 +129,7 @@ read_seq(istream & in)
         }
 
         // if we've run out of space, double it
-        if(cc > bufsize)
+        if(cc + 1 >= bufsize)
         {
             bufsize *= 2;
             resize_buffer(*seq, bufsize);
