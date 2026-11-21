@@ -58,8 +58,69 @@ Any number of fasta and annotation files can be listed but fasta files should
 come before annotation files. The type of the file is determined by the
 extension:
 
-    .ptt               a GenBank ptt annotation file
+    .ptt               a GenBank ptt annotation file (legacy, no longer
+                       distributed by NCBI)
     .coords or .crd    a simple annotation file
+    .gff or .gff3      a GFF3 file (NCBI, Prokka, Bakta, Ensembl Bacteria...)
+    .gtf or .gff2      a GTF / GFF2 file
+    .bed               a BED file (0-based starts; strand in column 6)
+    .gbff, .gbk, .gb   a GenBank flat file (sequence + annotation)
+    .embl              an EMBL flat file (sequence + annotation)
+
+GenBank and EMBL files contain the sequence too, so they can be used on their
+own, with no fasta file:
+
+    transterm -p expterm.dat GCF_000005845.2_ASM584v2_genomic.gbff.gz > out.tt
+
+Every record in the file (chromosome, plasmids...) is analysed and named by
+its accession.version (e.g. NC_000913.3). If a fasta file with a sequence of
+the same name is given first, the GenBank/EMBL file is used only for its
+annotation (the lengths must agree). Records without a sequence (CONTIG / WGS
+master records) are rejected; download the version that includes the
+sequence. Locations such as complement(join(<1..100,200..>300)) and order()
+are understood; parts on another record (ACC:1..100) are ignored, and
+features with parts on both strands are skipped with a warning. Gene names
+are taken from /gene, then /locus_tag, then /protein_id; the description is
+/product. Pseudogene CDSs (/pseudo) are included, as in GFF files.
+
+Likewise, a GFF3 file with an embedded "##FASTA" section (Prokka, Bakta) can
+be used on its own. Embedded sequences are only used when no fasta file with
+the same sequence name was given.
+
+Any input file (fasta, annotation, or the -p data file) may be gzip
+compressed; compressed files are detected automatically. A trailing ".gz" is
+ignored when choosing the format, so genome.gff.gz is read as GFF and
+genome.fna.gz as fasta. For a NC_000913.ptt.gz file the chrom_id is
+NC_000913. Building now requires zlib (Debian/Ubuntu: zlib1g-dev; macOS:
+included with the Xcode command line tools).
+
+For GFF/GTF/BED files, column 1 is the chrom_id and is matched against the
+first word of the fasta '>' lines (a trailing ".version", e.g. NC_000913.3
+vs NC_000913, is ignored if there is no exact match).
+
+By default, GFF/GTF/GenBank/EMBL features of types CDS, tRNA, rRNA and tmRNA
+are used as genes, so terminators inside RNA genes are treated as in-gene and
+terminators downstream of rRNA operons and tRNA genes get the right context.
+Choose the types (GFF column 3, or the GenBank feature key) with
+
+    --features=CDS,tRNA,rRNA,tmRNA,ncRNA      (--gff-features is an alias)
+
+Note that ncRNA, antisense_RNA and similar small-RNA types can overlap
+protein-coding genes; check what they cover before adding them. To reproduce
+results from .ptt files, which only listed protein-coding genes, use
+
+    --features=CDS
+
+The feature types used are printed in the header of the output. (.ptt,
+.coords and .bed files contain no feature types and are used as given.)
+
+Features written on several lines with the same ID (GFF3) or transcript_id/
+gene_id (GTF), such as CDSs with a ribosomal frameshift, are merged into one
+gene. Features that wrap around the origin of a circular chromosome are
+skipped with a warning, as for .ptt files. A fasta file plus annotation still works as before, e.g.:
+
+    transterm -p expterm.dat genome.fna genome.gff > output.tt
+    transterm -p expterm.dat genome.fna.gz genome.gff.gz > output.tt
 
 Each line of a .coords or .crd file has the format:
 

@@ -45,10 +45,10 @@ CXXFLAGS+= -g -O3 -Wall -pedantic
 all: transterm 2ndscore
 
 transterm: $(OBJ) 
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS) -lz
 
 2ndscore: $(SECONDARY_OBJ)
-	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS) -lz
 
 clean: no_obj
 	rm -f transterm 2ndscore core.*

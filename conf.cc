@@ -12,6 +12,7 @@
 #include "seq.h"
 #include "distr.h"
 #include "conf.h"
+#include "gzstream.h"
 
 
 // return the min and max values for the given energy kind among the terms
@@ -710,7 +711,7 @@ RandomConfidence::get_table(double at) const
 void
 RandomConfidence::read_exp_table(const string & fn)
 {
-    ifstream in(fn.c_str());
+    igzstream in(fn.c_str());
     if(!in.good())
     {
         cerr << "Couldn't open data file: " << fn << endl;

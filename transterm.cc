@@ -18,6 +18,7 @@
 #include "util.h"
 #include "map-output.h"
 #include "gene-reader.h"
+#include "gzstream.h"
 #include "analysis.h"
 #include "ermolaeva-score.h"
 #include "search.h"
@@ -45,7 +46,7 @@ int gene_end_cut = 25;
 void
 usage(void)
 {
-    cerr << "usage: transterm [options] *.fasta *.coords" << endl;
+    cerr << "usage: transterm [options] [*.fasta] *.{ptt,coords,crd,gff,gff3,gtf,bed,gb,gbk,gbff,embl}[.gz]" << endl;
     cerr << "See the USAGE.txt file for available options" << endl;
     exit(3);
 }
@@ -79,6 +80,8 @@ print_options(ostream & out)
     }
 
     out << endl << "--start-cut=" << gene_start_cut << " --end-cut=" << gene_end_cut;
+    out << endl << "--features=" << gff_feature_types
+        << " (gene types used from GFF/GTF/GenBank/EMBL input)";
     out << endl << endl;
 }
 
@@ -92,7 +95,7 @@ process_options(int argc, char * argv[])
     enum {GC_OPT, AU_OPT, GU_OPT, MM_OPT, GAP_OPT, MINSTEM_OPT, 
           MINLOOP_OPT, LOOPPEN_OPT, UWINLEN_OPT, UWINREQ_OPT, 
           OVERLAP_OPT, MAXHP_OPT, MAXTAIL_OPT, V1CONF_OPT,
-          RANDCONF_OPT, BAGOUTPUT_OPT, T2TPERF_OPT, ANTITERMS_OPT,
+          RANDCONF_OPT, BAGOUTPUT_OPT, GFFFEATURES_OPT, T2TPERF_OPT, ANTITERMS_OPT,
           SHOW_ALL_T2T_ROC_OPT, SHOW_GAPS_OPT, STARTCUT_OPT, ENDCUT_OPT, 
           MAXLEN_OPT, MAXLOOP_OPT, ALLCONTEXT_OPT, OLDRANDCONF_OPT};
 
@@ -130,6 +133,8 @@ process_options(int argc, char * argv[])
         {"help", 0, 0, 'h'},
         {"min-conf", 1, 0, 'c'},
         {"bag-output", 1, 0, BAGOUTPUT_OPT},
+        {"gff-features", 1, 0, GFFFEATURES_OPT},
+        {"features", 1, 0, GFFFEATURES_OPT},
         {0,0,0,0}
     };
 
@@ -190,6 +195,7 @@ process_options(int argc, char * argv[])
 
             // output options
             case BAGOUTPUT_OPT: bag_file = optarg; break;
+            case GFFFEATURES_OPT: gff_feature_types = optarg; break;
             case T2TPERF_OPT: t2tperf_file = optarg; break;
             case SHOW_ALL_T2T_ROC_OPT: show_all_t2t_roc = true; break;
             case SHOW_GAPS_OPT: show_gaps = true; break;
@@ -241,7 +247,7 @@ process_options(int argc, char * argv[])
         exit(3);
     }
 
-    if(optind+1 >= argc) usage();
+    if(optind >= argc) usage();
 
     return optind;
 }
@@ -282,7 +288,7 @@ main(int argc, char * argv[])
         }
         else
         {
-            ifstream seq_file(argv[i]);
+            igzstream seq_file(argv[i]);
             if(!seq_file)
             {
                 cerr << "Error: couldn't read file: " << argv[i]<< endl;

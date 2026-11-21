@@ -7,6 +7,7 @@
 #include <fstream>
 #include <string>
 #include "seq.h"
+#include "gzstream.h"
 
 using namespace std;
 
@@ -28,7 +29,7 @@ public:
     bool read_genes(Genome &);
     bool good() { return _in.good(); }
 private:
-    ifstream _in;
+    igzstream _in;
 };
 
 // read a .ptt file from GenBank
@@ -40,9 +41,57 @@ public:
     bool read_genes(Genome &);
     bool good() { return _in.good(); }
 private:
-    ifstream _in;
+    igzstream _in;
     string _id;
 };
+
+// read a GFF3 (.gff, .gff3) or GTF/GFF2 (.gtf, .gff2) file.
+// Column 1 (seqid) is matched against the fasta '>' ids; only features whose
+// type (column 3) is listed in gff_feature_types are used as genes.
+// Features split over several lines with the same ID (GFF3) or
+// gene_id/transcript_id (GTF) are merged into one region.
+class GFFReader : public GeneReader
+{
+public:
+    GFFReader(const string &, bool gtf);
+    virtual ~GFFReader() {}
+    bool read_genes(Genome &);
+    bool good() { return _in.good(); }
+private:
+    igzstream _in;
+    bool _gtf;
+};
+
+// read a BED file (0-based, half-open; columns chrom start end [name score strand])
+class BEDReader : public GeneReader
+{
+public:
+    BEDReader(const string &);
+    virtual ~BEDReader() {}
+    bool read_genes(Genome &);
+    bool good() { return _in.good(); }
+private:
+    igzstream _in;
+};
+
+// read a GenBank (.gb, .gbk, .gbff) or EMBL (.embl) flat file. These contain
+// both the sequence and the annotation, so no fasta file is needed. Each
+// record becomes one chromosome named by its accession.version.
+class GenBankReader : public GeneReader
+{
+public:
+    GenBankReader(const string &, bool embl);
+    virtual ~GenBankReader() {}
+    bool read_genes(Genome &);
+    bool good() { return _in.good(); }
+private:
+    igzstream _in;
+    bool _embl;
+    string _fn;
+};
+
+// comma-separated list of GFF feature types to treat as genes (default "CDS,tRNA,rRNA,tmRNA")
+extern string gff_feature_types;
 
 // return the correct reader class given a filename
 GeneReader * gene_reader_factory(const string &);

@@ -19,6 +19,7 @@
 
 #include "seq.h"
 #include "util.h"
+#include "gzstream.h"
 #include "ermolaeva-score.h"
 #include "search.h"
 
@@ -233,7 +234,7 @@ main(int argc, char * argv[])
     for(int i = first_file_index; i < argc; i++)
     {
         string seq_filename = argv[first_file_index];
-        ifstream seq_file(seq_filename.c_str());
+        igzstream seq_file(seq_filename.c_str());
         if(!seq_file)
         {
             cerr << "Error: couldn't read file: " << seq_filename << endl;
