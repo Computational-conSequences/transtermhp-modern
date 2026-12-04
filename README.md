@@ -31,6 +31,9 @@ including the files NCBI now distributes.
   protein-coding genes. `.ptt` files only listed protein-coding genes, so
   terminators next to rRNA operons and tRNAs were judged against the wrong
   neighbours. Use `--features=CDS` to get the old behaviour back.
+- **Same results on Linux and macOS**: ties in the original program's sorting
+  could make Linux and macOS print slightly different output. The terminator
+  calls were never affected.
 - **Bug fix**: a one-byte heap overflow in the FASTA reader, which happened
   when a sequence was exactly 1,000,000 bp long or reached a later doubling of
   that buffer.

@@ -1,5 +1,10 @@
 /* This file is part of TransTerm v2.0 BETA and is covered by the GNU GPL
- * License version 2.0. See file LICENSE.txt for more details. */
+ * License version 2.0. See file LICENSE.txt for more details.
+ *
+ * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
+ * 2026: stable_sort for platform-independent tie order.
+ * See CHANGES.md. Modified versions are distributed under the same license.
+ */
 
 #include <iostream>
 #include <iomanip>
@@ -240,7 +245,7 @@ public:
             // list of all the terminators that have the best confidence (handles ties)
             vector<const Term *> best_list;
 
-            sort(regterms.begin(), regterms.end(), by_left_side);
+            stable_sort(regterms.begin(), regterms.end(), by_left_side);
 
             SeqPtr left = 0, right = 0;
 

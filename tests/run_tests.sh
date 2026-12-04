@@ -1,7 +1,8 @@
 #!/bin/sh
 # Regression tests for TransTermHP. Run from the top directory after `make`:
 #     make test        (or: sh tests/run_tests.sh)
-# Uses only POSIX sh, sed, grep, diff and gzip.
+# Uses only POSIX sh, awk, sed, grep, diff and gzip (works with the GNU and
+# BSD/macOS versions).
 
 TOP=$(cd "$(dirname "$0")/.." && pwd)
 TT="${TRANSTERM:-$TOP/transterm}"
@@ -19,7 +20,8 @@ bad() { fail=$((fail+1)); echo "FAIL - $1"; }
 # the --features header line and gene descriptions (after " | ").
 tt() {
     "$TT" -p "$TOP/expterm.dat" "$@" 2>"$TMP/stderr" |
-        grep -v '^TransTermHP\|^SEQUENCE\|^--features\|^--pval-conf\|^$' |
+        grep -v -e '^TransTermHP' -e '^SEQUENCE' -e '^--features' \
+                -e '^--pval-conf' -e '^$' |
         sed 's/ | .*//'
 }
 
@@ -49,11 +51,12 @@ tt $F "$D/prokka.gff.gz"                     > "$TMP/o"; same "gff with ##FASTA 
 tt $F "$TMP/g.fna" "$D/g.gbff.gz"            > "$TMP/o"; same "fasta + genbank (annotation only) == fasta+gff" "$TMP/ref" "$TMP/o"
 grep -c '^Seq:' "$TMP/stderr" | grep -qx 1 && ok "no duplicate sequence from fasta + genbank" || bad "no duplicate sequence from fasta + genbank"
 tt $F "$TMP/g.fna" "$D/prokka.gff.gz"        > "$TMP/o"; same "fasta + gff with ##FASTA == fasta+gff" "$TMP/ref" "$TMP/o"
-gzip -dc "$D/g.gff.gz" | sed 's/$/\r/' > "$TMP/crlf.gff"
+gzip -dc "$D/g.gff.gz" | awk '{printf "%s\r\n", $0}' > "$TMP/crlf.gff"
 tt $F "$TMP/g.fna" "$TMP/crlf.gff"           > "$TMP/o"; same "gff with CRLF line ends" "$TMP/ref" "$TMP/o"
 gzip -c "$TOP/expterm.dat" > "$TMP/expterm.dat.gz"
 "$TT" -p "$TMP/expterm.dat.gz" $F "$D/g.gbff.gz" 2>/dev/null |
-    grep -v '^TransTermHP\|^SEQUENCE\|^--features\|^$\|^--pval-conf' | sed 's/ | .*//' > "$TMP/o"
+    grep -v -e '^TransTermHP' -e '^SEQUENCE' -e '^--features' -e '^--pval-conf' -e '^$' |
+    sed 's/ | .*//' > "$TMP/o"
 grep -v '^--pval-conf' "$TMP/ref" > "$TMP/ref2"
 same "gzipped expterm.dat" "$TMP/ref2" "$TMP/o"
 

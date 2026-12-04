@@ -5,7 +5,7 @@
 --loop-penalty=1,2,3,4,5,6,7,8,9,10,11
 --start-cut=0 --end-cut=25
 Genes: 0.501017 %AT, 169577 nt, 1217 terms.
-Intergenic: 0.480293 %AT, H2T: 15349 nt, 157 terms; T2T: 7545 nt, 187 terms; H2H: 5657 nt, 82 terms. 
+Intergenic: 0.480293 %AT, H2T: 15349 nt, 158 terms; T2T: 7545 nt, 187 terms; H2H: 5657 nt, 81 terms. 
 Each terminator entry starts in column 3 and is of the form:
   term #       start - end      +/-  regionconf   hp     tail
 Followed by the sequence of the 5' tail, 5' stem, loop, 3' stem, and 3' tail.
@@ -88,9 +88,9 @@ gen23           33414 - 34631    +
 gen24           34809 - 36554    +
   TERM 26       36570 - 36589    + T   100 -16.4 -6.69613
   ACAAGGCTGGTTATT            CCCGCCGC TTCG GCGGCGGG             TTTTTTTTTTTGTGC
-  TERM 27       36787 - 36768    - T   100 -16.4 -6.34616
+  TERM 27       36768 - 36787    + T   100 -16.4 -3.31144
   CTAAAATAAAAAAAA            GGCGCGGG CGAA CCCGCGCC             TTCTGGAGGTGAGGG
-  TERM 28       36768 - 36787    + T   100 -16.4 -3.31144
+  TERM 28       36787 - 36768    - T   100 -16.4 -6.34616
   CTAAAATAAAAAAAA            GGCGCGGG CGAA CCCGCGCC             TTCTGGAGGTGAGGG
 gen25           37660 - 36803    -
 gen26           37872 - 38759    +
@@ -157,9 +157,9 @@ gen44           57204 - 57656    +
 gen45           57751 - 58569    +
   TERM 50       58585 - 58604    + T   100 -16.4 -5.90981
   GAGTAAATGCGTAGG            GCCCGGCG TTCG CGCCGGGC             TTTTTTTTCCTGTAA
-  TERM 51       58825 - 58806    - T   100 -16.4 -5.86061
+  TERM 51       58806 - 58825    + T   100 -16.4 -2.87026
   GGCCAGGAAAAAAAA            GCGGCGGG CGAA CCCGCCGC             TCTGATGTGGGTCTC
-  TERM 52       58806 - 58825    + T   100 -16.4 -2.87026
+  TERM 52       58825 - 58806    - T   100 -16.4 -5.86061
   GGCCAGGAAAAAAAA            GCGGCGGG CGAA CCCGCCGC             TCTGATGTGGGTCTC
 gen46           60481 - 58841    -
   TERM 53       60642 - 60623    - R   100 -16.4  -6.0458
@@ -265,9 +265,9 @@ gen78          109971 - 110423   +
 gen79          110507 - 112054   +
   TERM 87      112070 - 112089   + T   100 -16.4 -5.75342
   CAGACTCCCTCACTT            CGGCGGGC TTCG GCCCGCCG             TTTTTTTTGAAGACG
-  TERM 88      112184 - 112162   - T   100   -22 -6.02345
+  TERM 88      112162 - 112184   + T   100   -22 -3.09289
   TAAGCATAAAAAAAA           GCCGCCGCCG AAG CGGCGGCGGC           TATGTTACACTGCTG
-  TERM 89      112162 - 112184   + T   100   -22 -3.09289
+  TERM 89      112184 - 112162   - T   100   -22 -6.02345
   TAAGCATAAAAAAAA           GCCGCCGCCG AAG CGGCGGCGGC           TATGTTACACTGCTG
 gen80          113747 - 112197   -
 gen81          114018 - 115073   +
@@ -408,9 +408,9 @@ gen123         171671 - 172594   +
 gen124         172717 - 174348   +
   TERM 136     174385 - 174362   - T   100 -13.8 -4.03234
   TTGCCCCTACAGAAA          TACCGGGGGC TTCG GCCCCCGGTT           TTTTTTCATCTGACG
-  TERM 137     174383 - 174364   - T   100 -16.4 -3.61232
+  TERM 137     174364 - 174383   + T   100 -16.4 -5.90981
   GCCCCTACAGAAATA            CCGGGGGC TTCG GCCCCCGG             TTTTTTTTCATCTGA
-  TERM 138     174364 - 174383   + T   100 -16.4 -5.90981
+  TERM 138     174383 - 174364   - T   100 -16.4 -3.61232
   GCCCCTACAGAAATA            CCGGGGGC TTCG GCCCCCGG             TTTTTTTTCATCTGA
   TERM 139     174442 - 174423   - T   100 -16.4 -5.81412
   GGGAGTTAAAAAAAA            CGGCGGCC CGAA GGCCGCCG             CATAAGGCCGATCAC
@@ -427,9 +427,9 @@ gen128         178979 - 180700   +
 gen129         180872 - 181423   +
   TERM 143     181439 - 181458   + T   100 -16.4 -5.75342
   ATCCGTAGTCGTCTA            GGGGGCCC TTCG GGGCCCCC             TTTTTTTTACAACGC
-  TERM 144     181611 - 181592   - T   100 -16.4 -5.81412
+  TERM 144     181592 - 181611   + T   100 -16.4  -4.2558
   GGTACGTAAAAAAAA            GCCGGGCC CGAA GGCCCGGC             TTTTGCTCGGAAGTG
-  TERM 145     181592 - 181611   + T   100 -16.4  -4.2558
+  TERM 145     181611 - 181592   - T   100 -16.4 -5.81412
   GGTACGTAAAAAAAA            GCCGGGCC CGAA GGCCCGGC             TTTTGCTCGGAAGTG
 gen130         183423 - 181627   -
 gen131         183500 - 185425   +

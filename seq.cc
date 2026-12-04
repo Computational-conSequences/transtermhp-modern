@@ -2,7 +2,8 @@
  * License version 2.0. See file LICENSE.txt for more details.
  *
  * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
- * 2026: fixed a one-byte heap overflow in read_seq() at buffer boundaries.
+ * 2026: fixed a one-byte heap overflow in read_seq() at buffer boundaries;
+ * stable_sort for platform-independent tie order.
  * See CHANGES.md. Modified versions are distributed under the same license.
  */
 
@@ -574,7 +575,7 @@ scan_events(const Seq & seq, EventResponder & er, int start_cut, int end_cut)
     vector<Event> events;
     populate_events(seq, events, start_cut, end_cut, FORWARD);
 
-    sort(events.begin(), events.end(), by_event_location);
+    stable_sort(events.begin(), events.end(), by_event_location);
 
     // these mark when the regions should end. If they equal events.end() then
     // we aren't in the region of the given type
@@ -680,7 +681,7 @@ reverse_scan_events(const Seq & seq, EventResponder & er, int start_cut, int end
     vector<Event> events;
     populate_events(seq, events, start_cut, end_cut, REVERSE);
 
-    sort(events.begin(), events.end(), reverse_by_event_location);
+    stable_sort(events.begin(), events.end(), reverse_by_event_location);
 
     // these mark when the regions should end. If they equal events.end() then
     // we aren't in the region of the given type
@@ -842,7 +843,7 @@ sort_genes(Genome & g)
 {
     for(EVERY_CHROM(g, C))
     {
-        sort((*C)->genes.begin(), (*C)->genes.end(), region_isleftof);
+        stable_sort((*C)->genes.begin(), (*C)->genes.end(), region_isleftof);
 
         // remove any duplicate genes
         vector<Region*>::iterator e = unique((*C)->genes.begin(), 

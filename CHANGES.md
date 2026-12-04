@@ -51,13 +51,29 @@ Modifications by Gabriel Moreno-Hagelsieb, developed with the help of Claude
   `-lz`.
 
 ### Fixes and small changes
+- **Same output on every platform.** The original code sorted terminators,
+  genes and gene/terminator events with `std::sort`, which may put tied
+  elements in any order. GNU libstdc++ (Linux) and LLVM libc++ (macOS) break
+  those ties differently, so the same input could give slightly different
+  output on Linux and on a Mac. In our tests:
+  - the terminator calls themselves (coordinates, strand, region, confidence,
+    scores) were identical;
+  - the print order of opposite-strand terminator pairs at the same position
+    differed;
+  - one candidate was counted in a different region in the summary statistics
+    lines.
+
+  Using `std::stable_sort` (seq.cc, search.cc, analysis.cc) makes the output
+  identical on all platforms. Compared with earlier Linux runs, only that print
+  order and those summary counts can change.
 - Fixed a one-byte heap overflow in `read_seq()` (seq.cc). It happened when a
   sequence was exactly 1,000,000 bp long (`INIT_SEQ_ALLOC`) or reached a later
   doubling of that buffer; AddressSanitizer confirmed it.
 - A single input file is now accepted on the command line.
 - The version banner now reads `TransTermHP v2.09-modern.1`. The upstream
   2.09 binary printed `v2.08`.
-- `make test` runs the new regression tests in `tests/`. It replaces an old
+- `make test` runs the new regression tests in `tests/`, which work with both
+  GNU and BSD/macOS tools. It replaces an old
   test target that depended on files not included in the release.
 
 ## Debian build fixes (transtermhp 2.09-5)
