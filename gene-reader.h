@@ -1,5 +1,10 @@
 /* This file is part of TransTerm v2.0 BETA and is covered by the GNU GPL
- * License version 2.0. See file LICENSE.txt for more details. */
+ * License version 2.0. See file LICENSE.txt for more details.
+ *
+ * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
+ * 2026: added GFF3/GTF, BED and GenBank/EMBL readers, gzip input.
+ * See CHANGES.md. Modified versions are distributed under the same license.
+ */
 
 #ifndef GENE_READER_H
 #define GENE_READER_H

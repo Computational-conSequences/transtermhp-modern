@@ -1,5 +1,10 @@
 /* This file is part of TransTerm v2.0 BETA and is covered by the GNU GPL
- * License version 2.0. See file LICENSE.txt for more details. */
+ * License version 2.0. See file LICENSE.txt for more details.
+ *
+ * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
+ * 2026: fixed a one-byte heap overflow in read_seq() at buffer boundaries.
+ * See CHANGES.md. Modified versions are distributed under the same license.
+ */
 
 #include <iostream>
 #include <cctype>

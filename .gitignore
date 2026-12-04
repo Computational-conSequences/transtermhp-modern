@@ -1,0 +1,4 @@
+*.o
+/transterm
+/2ndscore
+core.*

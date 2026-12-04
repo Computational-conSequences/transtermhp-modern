@@ -1,10 +1,12 @@
 # $Id: Makefile,v 1.10 2006/05/27 21:14:03 carlk Exp carlk $
+# Modified 2026 by Gabriel Moreno-Hagelsieb: link with zlib; "make test" runs
+# tests/run_tests.sh (replaces a test target that needed unreleased files).
 # Makefile for TransTermHP
 # Usage: "make transterm" to make the main program
 #        "make clean" removes all results of the compilation
 #        "make no_obj" removes all the .o files
 
-VER=2.09
+VER=2.09-modern.1
 
 # files used for the main transterm program
 OBJ = seq.o \
@@ -50,6 +52,11 @@ transterm: $(OBJ)
 2ndscore: $(SECONDARY_OBJ)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS) -lz
 
+test: transterm
+	sh tests/run_tests.sh
+
+.PHONY: all test clean no_obj distribution
+
 clean: no_obj
 	rm -f transterm 2ndscore core.*
 
@@ -61,9 +68,6 @@ distribution:
 	cp $(OBJ:.o=.cc) $(SECONDARY_OBJ:.o=.cc) *.h $(OTHERFILES) transterm_hp_v$(VER)
 	make -C transterm_hp_v$(VER) all no_obj
 
-test:
-	time ./transterm -r expterm.dat -c 0 ../test/*.{fna,ptt} > ../test/tmp.tt
-	-diff ../test/tmp.tt ../test/correct.tt
 
 # DO NOT DELETE
 

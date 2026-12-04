@@ -1,5 +1,7 @@
-/* This file is part of TransTermHP and is covered by the GNU GPL
- * License version 2.0. See file LICENSE.txt for more details.
+/* This file is part of TransTermHP (modified version) and is covered by the
+ * GNU GPL License version 2.0. See file LICENSE.txt for more details.
+ *
+ * Written 2026 by Gabriel Moreno-Hagelsieb (with Claude, Anthropic).
  *
  * Minimal input stream on top of zlib. gzopen() reads gzip-compressed
  * files and also reads uncompressed files unchanged, so this class is a

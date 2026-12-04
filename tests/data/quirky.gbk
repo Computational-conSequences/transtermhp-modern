@@ -1,0 +1,93 @@
+LOCUS       NZ_TEST01            3000 bp    DNA     circular CON 01-JAN-2026
+DEFINITION  Testus bacterium strain X chromosome, complete genome.
+ACCESSION   NZ_TEST01
+VERSION     NZ_TEST01.2
+DBLINK      BioProject: PRJNA1
+KEYWORDS    RefSeq.
+SOURCE      Testus bacterium
+  ORGANISM  Testus bacterium
+            Bacteria; Pseudomonadota.
+REFERENCE   1  (bases 1 to 3000)
+  AUTHORS   Someone,A.
+  TITLE     Direct Submission
+COMMENT     ##Genome-Annotation-Data-START##
+            Annotation Pipeline :: NCBI PGAP
+            ##Genome-Annotation-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..3000
+                     /organism="Testus bacterium"
+                     /mol_type="genomic DNA"
+     gene            <1..>300
+                     /locus_tag="T_0001"
+     CDS             <1..>300
+                     /locus_tag="T_0001"
+                     /note="partial; a note containing ""quoted"" words and
+                     a / slash"
+                     /translation="MKKLLLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+                     AAAAAA"
+     CDS             complement(order(400..500,
+                     600..700))
+                     /locus_tag="T_0002"
+                     /product="split onto two lines"
+     CDS             join(OTHER01.1:1..50,900..1000)
+                     /gene="remX"
+     CDS             join(1100..1200,complement(1300..1400))
+                     /gene="transX"
+     CDS             complement(1500..1800)
+                     /pseudo
+                     /locus_tag="T_0005"
+     misc_feature    1900..1950
+                     /note="ignored by default"
+BASE COUNT      750 a    750 c    750 g    750 t
+ORIGIN      
+        1 ccgtaatgcc tttccctaac agagtttttc gaactcgtgt tgtcgagcga cggaattaga
+       61 tcagttaaat ggcagaaaac tggcagggct tttagtcgtg ggatgatcag tgggtaaagg
+      121 tggcgcgggg taacgcgcgc taaggctcag ctgcaacgcg gagctggtgt gttatccatt
+      181 catggcagac aactaatacg cataagcgta gccaaccgca ttagcgtatg aacaaaataa
+      241 tgcgagttgg gcgtacatac agttatagtg tttaccgatc tcagggatat agaatcctaa
+      301 atcagaaatg gaacaaagca cccttggtgt atctcttctc catttccgcc gcgtgcgagt
+      361 tccgcgtctt ctatatatcc acgccgccag cagctaaaag gagtgaaggt ttacttcgag
+      421 atatgaggtg gagatgagcc cgtaacgtgc ttgcaactga ggtacatgcg gttagtacga
+      481 aaccttcctc cccgggattt ggtgtacaac tctcccatag cctaaagcat aggggcaaag
+      541 cactctgaat acctttatct gattttctag ggtgtcacgg ctcccactca cacttcaatt
+      601 gtaactatta ccattccgag aaggtgtcga gggaataaaa aacatacgct gtgatgtagc
+      661 tatgtctgcg ttcttggctt accataagca attggaacta ggataccacc aacgcctgct
+      721 caaaaacgaa ttcatgttag ttcaatgagg ctagtaccga gcttagcgcc cttgctttta
+      781 gacaacgata ccgttagtcg catgttacct gtgctgttcg ggatgggcaa ccacaactgg
+      841 atccagtgaa tggcttggaa taccctgcga caatatttgc gcacatgttg gtgcgcattc
+      901 tgagatcgga tagattcggc ttgagcaggt gactgtatcc aaaagatgtt ggacctcccc
+      961 ttactaccgc ccacctattc agacacgctg acagctcagt agtagtttgt cttcgcgcgg
+     1021 ccaatcaaca tggattgccg tggggggggc acgcgtgtct gctaattgac ttcagcatat
+     1081 tgagggttga tcgcagaaca cgtgcaagtg ctgatctcgg cacatagtat ctgctctgtg
+     1141 aaatgaagtt agtcgctaaa caccttggtc cggcgggcta tgctccatat cgcagtctac
+     1201 tgtccgggga gaccgtccct ccgccttcgt gaattacgtt cttgttcatg cgagcgtctg
+     1261 tagcagggtg atgttgccgc tagcgtcttc tgaatcccaa atgtgatggc gacatgtcgg
+     1321 cgcccgggaa cactgagcca tgcgttttgg gtcaactacc cggagcacca ttgcagcgca
+     1381 acaaatttgc aagtcaaggg aactatgctt cagcccttat gacgaatagc ctgtctgact
+     1441 agctcgccgg aatatctaaa taataagggt tggcgataac cactccagat agtatgtttg
+     1501 aggtgtgcga gtttcgacat ctcgactgtt gttagtgtgc cccatatttt tcttacacac
+     1561 taaacgcttc ccttgtagag gtcagcactc cgcaggccta gccgaggcgc gccattgatg
+     1621 gctcggaatt gcgaaacggc cgaagatgga tttctaacgt gtctttggag tttatagcca
+     1681 ccggagacga atcatgtatt aaaacagaga cataacgtgg acactcgttt cggaccgttc
+     1741 ggggcggact gtttcagagt atgttcgaat ttccgcgacc ctaggcaagt gtaggcttgt
+     1801 gcacagagac atcgacgcta acgcgcggtc tttattaagt ggaacatatt cataggctgt
+     1861 acgctgggcc gacctgcctt ctgttactac ggggttcgag ggcctcccgg tcaaataggg
+     1921 ccgcttgcct acgatattat gtggtatcag tagacggcgt aaacccacgc acttaagctt
+     1981 caaaagcctc agatcccctg tacggaccat acaccgctag atctcatccg acttatactc
+     2041 aataccggtt gaagaaggaa cgaagtatta ggcgcaggtc tgactatgag cccttgccac
+     2101 ctgtttgttg agaattgtga cttcattctg aggaccaatt tttacattta cccgaggagg
+     2161 agtgactaga acgtattata gtctcctaaa acacggtatc agatctcgcg ggactagcgc
+     2221 actgtgatac aacggcccac cggcactacg gagtggggta gcgtctgcga tatcgcagag
+     2281 acgggctccg gcggtatcag acattgggcg taaatacctc ggtatcatgg gcgacaccca
+     2341 tatttcaggg accttattgc gagagttgga agcagtgtta ggagtgcgcc tcgaaattgt
+     2401 tggtataccc ggacgtgggc aataggtaca gaccccttgc ggggcggcgg ctgttaaatt
+     2461 ttggtgagca aaaggttgaa cgtgtcgtgc tccccagtgc tatttgcata gactatctaa
+     2521 tttgagaagg gcagatgatt aaggggtcgg gctacgcgag cgccaataac ttggctattc
+     2581 cttcaggaag gactcggggt ttctgttgaa taaagtggca ttgtaacctg tcgggccgat
+     2641 aactgctaag cagaaggcta tgacacctaa attagtccgt gtggttatta gcagccagct
+     2701 cgacgcagtc tatcgtattg gtcgacaaac taccccgacg gctgaacgtg gtaagattac
+     2761 cccggaactc taagctgacg ttcgcctcta tgccctcacc tggggcagcg gttgcttcgc
+     2821 gagagtaacc gccaggcatc agggctggcc gactggtttg gcattgtact aacgccgcgc
+     2881 gggagctgga tttgacatct tgacacgatt gccagtatga ccatagggcg acccttacgt
+     2941 atatccgcaa cgaagtaccc gctgcccaat catcctcagt aaaacgagaa ttactactat
+//

@@ -2,6 +2,10 @@
  * License version 2.0. See file LICENSE.txt for more details. 
  *
  * Author: Carl Kingsford, (c) 2005-2006 
+ *
+ * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
+ * 2026: --features option, gzip input, single-file input, version string.
+ * See CHANGES.md. Modified versions are distributed under the same license.
  */
 
 #include <vector>
@@ -257,7 +261,7 @@ process_options(int argc, char * argv[])
 int
 main(int argc, char * argv[])
 {
-    cout << "TransTermHP v2.08 (built on " << __DATE__ << ")" << endl;
+    cout << "TransTermHP v2.09-modern.1 (built on " << __DATE__ << ")" << endl;
     time_t start_time = time(NULL);
 
     // read commandline options

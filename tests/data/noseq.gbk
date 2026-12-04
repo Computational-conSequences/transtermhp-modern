@@ -1,0 +1,42 @@
+LOCUS       NZ_TEST01            3000 bp    DNA     circular CON 01-JAN-2026
+DEFINITION  Testus bacterium strain X chromosome, complete genome.
+ACCESSION   NZ_TEST01
+VERSION     NZ_TEST01.2
+DBLINK      BioProject: PRJNA1
+KEYWORDS    RefSeq.
+SOURCE      Testus bacterium
+  ORGANISM  Testus bacterium
+            Bacteria; Pseudomonadota.
+REFERENCE   1  (bases 1 to 3000)
+  AUTHORS   Someone,A.
+  TITLE     Direct Submission
+COMMENT     ##Genome-Annotation-Data-START##
+            Annotation Pipeline :: NCBI PGAP
+            ##Genome-Annotation-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..3000
+                     /organism="Testus bacterium"
+                     /mol_type="genomic DNA"
+     gene            <1..>300
+                     /locus_tag="T_0001"
+     CDS             <1..>300
+                     /locus_tag="T_0001"
+                     /note="partial; a note containing ""quoted"" words and
+                     a / slash"
+                     /translation="MKKLLLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+                     AAAAAA"
+     CDS             complement(order(400..500,
+                     600..700))
+                     /locus_tag="T_0002"
+                     /product="split onto two lines"
+     CDS             join(OTHER01.1:1..50,900..1000)
+                     /gene="remX"
+     CDS             join(1100..1200,complement(1300..1400))
+                     /gene="transX"
+     CDS             complement(1500..1800)
+                     /pseudo
+                     /locus_tag="T_0005"
+     misc_feature    1900..1950
+                     /note="ignored by default"
+CONTIG      join(NZ_TEST01:1..3000)
+//

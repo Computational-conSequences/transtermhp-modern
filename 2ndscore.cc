@@ -2,6 +2,10 @@
  * License version 2.0. See file LICENSE.txt for more details. 
  *
  * Author: Carl Kingsford, (c) 2005-2006 
+ *
+ * Modified by Gabriel Moreno-Hagelsieb (with Claude, Anthropic) in
+ * 2026: input may be gzip compressed.
+ * See CHANGES.md. Modified versions are distributed under the same license.
  */
 
 // 2ndscore will read in a fasta sequence and assign two secondary structure
