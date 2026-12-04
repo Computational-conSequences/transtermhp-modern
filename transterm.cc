@@ -261,7 +261,7 @@ process_options(int argc, char * argv[])
 int
 main(int argc, char * argv[])
 {
-    cout << "TransTermHP v2.09-modern.1 (built on " << __DATE__ << ")" << endl;
+    cout << "TransTermHP v2.09-modern.2 (built on " << __DATE__ << ")" << endl;
     time_t start_time = time(NULL);
 
     // read commandline options

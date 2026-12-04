@@ -6,7 +6,7 @@
 #        "make clean" removes all results of the compilation
 #        "make no_obj" removes all the .o files
 
-VER=2.09-modern.1
+VER=2.09-modern.2
 
 # files used for the main transterm program
 OBJ = seq.o \

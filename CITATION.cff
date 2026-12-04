@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite this version and the original
+  TransTermHP paper listed under references.
+title: "TransTermHP-modern: TransTermHP 2.09 for current compilers and annotation formats"
+version: 2.09-modern.2
+date-released: 2026-12-04
+license: GPL-2.0-only
+repository-code: "https://github.com/Computational-conSequences/transtermhp-modern"
+url: "https://github.com/Computational-conSequences/transtermhp-modern"
+abstract: >-
+  A modernized version of TransTermHP 2.09, which finds rho-independent
+  transcription terminators in bacterial genomes. It builds with current
+  compilers, reads GenBank, GFF3, GTF, BED and EMBL annotation and
+  gzip-compressed input, includes RNA genes, and gives identical output on
+  Linux and macOS. The terminator-finding algorithm is that of TransTermHP 2.09,
+  unchanged.
+keywords:
+  - transcription terminators
+  - rho-independent termination
+  - bacterial genomics
+  - genome annotation
+authors:
+  - family-names: Kingsford
+    given-names: Carl
+  - family-names: Moreno-Hagelsieb
+    given-names: Gabriel
+    affiliation: Wilfrid Laurier University
+references:
+  - type: article
+    title: >-
+      Rapid, accurate, computational discovery of Rho-independent
+      transcription terminators illuminates their relationship to DNA uptake
+    authors:
+      - family-names: Kingsford
+        given-names: Carl L.
+      - family-names: Ayanbule
+        given-names: Kunmi
+      - family-names: Salzberg
+        given-names: Steven L.
+    journal: Genome Biology
+    volume: 8
+    issue: 2
+    start: R22
+    year: 2007
+    doi: 10.1186/gb-2007-8-2-r22

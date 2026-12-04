@@ -111,6 +111,10 @@ If you use TransTermHP, please cite the original paper:
 > relationship to DNA uptake. *Genome Biology* 8:R22 (2007).
 > <https://doi.org/10.1186/gb-2007-8-2-r22>
 
+To cite this modernized version as well, use GitHub's **Cite this repository**
+button (from [CITATION.cff](CITATION.cff)). Each release is also archived on
+Zenodo with its own DOI.
+
 ## Credits and license
 
 - **TransTermHP**: Carl Kingsford, Kunmi Ayanbule and Steven Salzberg
