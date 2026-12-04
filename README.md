@@ -1,5 +1,8 @@
 # TransTermHP (modernized)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24837057.svg)](https://doi.org/10.5281/zenodo.24837057)
+[![build and test](https://github.com/Computational-conSequences/transtermhp-modern/actions/workflows/build.yml/badge.svg)](https://github.com/Computational-conSequences/transtermhp-modern/actions/workflows/build.yml)
+
 A maintained, modernized version of **TransTermHP 2.09**, the program by Carl
 Kingsford that finds rho-independent transcription terminators in bacterial
 genomes. The original program is unchanged in what it predicts. This version
@@ -111,9 +114,10 @@ If you use TransTermHP, please cite the original paper:
 > relationship to DNA uptake. *Genome Biology* 8:R22 (2007).
 > <https://doi.org/10.1186/gb-2007-8-2-r22>
 
-To cite this modernized version as well, use GitHub's **Cite this repository**
-button (from [CITATION.cff](CITATION.cff)). Each release is also archived on
-Zenodo with its own DOI.
+To cite this modernized version as well, use its Zenodo DOI,
+[10.5281/zenodo.24837057](https://doi.org/10.5281/zenodo.24837057), which
+always resolves to the latest release (each release also has its own DOI), or
+GitHub's **Cite this repository** button (from [CITATION.cff](CITATION.cff)).
 
 ## Credits and license
 

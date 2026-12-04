@@ -6,6 +6,7 @@ title: "TransTermHP-modern: TransTermHP 2.09 for current compilers and annotatio
 version: 2.09-modern.2
 date-released: 2026-12-04
 license: GPL-2.0-only
+doi: 10.5281/zenodo.24837057
 repository-code: "https://github.com/Computational-conSequences/transtermhp-modern"
 url: "https://github.com/Computational-conSequences/transtermhp-modern"
 abstract: >-
